@@ -1,6 +1,20 @@
 import api from "../api/axios";
 import type { Stock } from "../types/stock";
 
+
+export const getStockSummary =
+  async (
+    symbol: string
+  ) => {
+
+    const response =
+      await api.get(
+        `/stocks/${symbol}/summary`
+      );
+
+    return response.data;
+};
+
 export const getStock = async (
   symbol: string
 ) => {
@@ -34,3 +48,17 @@ export const getTrendingStocks =
 
     return response.data;
 };
+
+export const getStockNews =
+  async (
+    symbol: string
+  ) => {
+
+    const response =
+      await api.get(
+        `/stocks/${symbol}/news`
+      );
+
+    return response.data;
+};
+

@@ -3,6 +3,29 @@ import {
   useState,
 } from "react";
 
+import StockSummary
+  from "../components/StockSummary";
+
+import {
+  getStockSummary
+} from "../services/stockService";
+
+
+import StockNews
+  from "../components/StockNews";
+
+import {
+  getStockNews
+} from "../services/stockService";
+
+import type {
+  NewsArticle
+} from "../types/news";
+
+import  {
+  addToWatchlist,
+} from "../services/watchlistService";
+
 import {
   useParams,
 } from "react-router-dom";
@@ -25,8 +48,18 @@ import StockChart
 
 function StockDetails() {
 
+    const [
+  summary,
+  setSummary
+] = useState("");
+
   const { symbol } =
     useParams();
+
+    const [news, setNews] =
+  useState<
+    NewsArticle[]
+  >([]);
 
   const [stock, setStock] =
     useState<Stock | null>(
@@ -38,6 +71,33 @@ function StockDetails() {
       []
     );
 
+  const handleWatchlist =
+  async () => {
+
+    if (!stock)
+      return;
+
+    try {
+
+      await addToWatchlist(
+        stock.symbol,
+        1
+      );
+
+      alert(
+        "Added to watchlist"
+      );
+
+    } catch {
+
+      alert(
+        "Failed to add stock"
+      );
+
+    }
+
+};
+
   useEffect(() => {
 
     const loadData =
@@ -45,7 +105,14 @@ function StockDetails() {
 
         if (!symbol)
           return;
+const summaryData =
+  await getStockSummary(
+    symbol
+  );
 
+setSummary(
+  summaryData.summary
+);
         const stockData =
           await getStock(
             symbol
@@ -55,6 +122,15 @@ function StockDetails() {
           await getStockHistory(
             symbol
           );
+
+          const newsData =
+  await getStockNews(
+    symbol
+  );
+
+setNews(
+  newsData
+);
 
         setStock(
           stockData
@@ -88,6 +164,7 @@ function StockDetails() {
         ${stock.price}
       </p>
 
+
       <p>
         Sector:
         {stock.sector}
@@ -97,6 +174,14 @@ function StockDetails() {
         Market Cap:
         {stock.market_cap}
       </p>
+      <button
+  onClick={
+    handleWatchlist
+  }
+  className="bg-yellow-500 px-4 py-2 rounded mt-4"
+>
+  ⭐ Add To Watchlist
+</button>
 
       <div className="mt-10">
 
@@ -106,8 +191,19 @@ function StockDetails() {
 
       </div>
 
+      <StockNews
+  news={news}
+/>
+<StockSummary
+  summary={summary}
+/>
+
     </div>
   );
+
+  
 }
 
+
 export default StockDetails;
+

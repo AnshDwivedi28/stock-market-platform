@@ -72,3 +72,88 @@ def trending_stocks():
         )
 
     return stocks
+
+@router.get("/{symbol}/news")
+def get_stock_news(symbol: str):
+
+    stock = yf.Ticker(symbol)
+
+    try:
+
+        news = stock.news
+
+        if not news:
+            return []
+
+        result = []
+
+        for article in news[:10]:
+
+            result.append(
+                {
+                    "title": article.get(
+                        "title",
+                        "No Title"
+                    ),
+
+                    "publisher": article.get(
+                        "publisher",
+                        "Unknown"
+                    ),
+
+                    "link": article.get(
+                        "link",
+                        "#"
+                    )
+                }
+            )
+
+        return result
+
+    except Exception as e:
+
+        print(e)
+
+        return []
+
+@router.get("/{symbol}/summary")
+def get_stock_summary(symbol: str):
+
+    stock = yf.Ticker(symbol)
+
+    info = stock.info
+
+    name = info.get(
+        "longName",
+        symbol
+    )
+
+    sector = info.get(
+        "sector",
+        "Unknown"
+    )
+
+    price = info.get(
+        "currentPrice",
+        0
+    )
+
+    market_cap = info.get(
+        "marketCap",
+        0
+    )
+
+    summary = f"""
+{name} operates in the {sector} sector.
+
+Current stock price is ${price}.
+
+Market capitalization is {market_cap}.
+
+This company is actively tracked by investors and can be analyzed further using price history, news and portfolio metrics.
+"""
+
+    return {
+        "summary": summary
+    }
+    

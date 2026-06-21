@@ -9,6 +9,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import StockDetails from "./pages/stockDetails";
 import DashboardLayout from "./layouts/DashboardLayout";
+import Portfolio from "./pages/Portfolio";
 
 import {
   AuthProvider,
@@ -41,7 +42,16 @@ function App() {
             path="/register"
             element={<Register />}
           />
-
+<Route
+  path="/portfolio"
+  element={
+    <ProtectedRoute>
+      <DashboardLayout>
+        <Portfolio />
+      </DashboardLayout>
+    </ProtectedRoute>
+  }
+/>
           <Route
             path="/"
             element={
@@ -52,6 +62,7 @@ function App() {
               </ProtectedRoute>
             }
           />
+          
 
         </Routes>
       </BrowserRouter>
