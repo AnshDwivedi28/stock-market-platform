@@ -6,6 +6,9 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import TrendingStocks
+  from "../components/TrendingStocks";
+
 function Dashboard() {
 
   const navigate =
@@ -17,10 +20,11 @@ function Dashboard() {
   const handleSearch =
     () => {
 
-      if (!symbol) return;
+      if (!symbol)
+        return;
 
       navigate(
-        `/stocks/${symbol}`
+        `/stocks/${symbol.toUpperCase()}`
       );
     };
 
@@ -34,14 +38,14 @@ function Dashboard() {
       <div className="flex gap-4">
 
         <input
-          className="p-3 text-black rounded"
-          placeholder="AAPL"
           value={symbol}
           onChange={(e) =>
             setSymbol(
               e.target.value
             )
           }
+          placeholder="AAPL"
+          className="p-3 rounded text-black"
         />
 
         <button
@@ -54,6 +58,8 @@ function Dashboard() {
         </button>
 
       </div>
+
+      <TrendingStocks />
 
     </div>
   );

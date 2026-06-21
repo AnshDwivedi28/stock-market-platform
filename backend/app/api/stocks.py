@@ -44,3 +44,31 @@ def get_stock_history(symbol: str):
         )
 
     return data
+@router.get("/trending/list")
+def trending_stocks():
+
+    symbols = [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "NVDA",
+        "TSLA"
+    ]
+
+    stocks = []
+
+    for symbol in symbols:
+
+        stock = yf.Ticker(symbol)
+
+        info = stock.info
+
+        stocks.append(
+            {
+                "symbol": symbol,
+                "name": info.get("longName"),
+                "price": info.get("currentPrice")
+            }
+        )
+
+    return stocks

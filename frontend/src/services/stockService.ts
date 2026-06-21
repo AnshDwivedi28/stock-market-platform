@@ -23,3 +23,14 @@ export const getStockHistory =
 
     return response.data;
 };
+
+export const getTrendingStocks =
+  async () => {
+
+    const response =
+      await api.get(
+        "/stocks/trending/list"
+      );
+
+    return response.data;
+};
